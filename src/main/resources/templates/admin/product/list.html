@@ -1,0 +1,84 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{admin/layout :: html(content=~{::section})}"
+>
+  <head>
+    <title>Quản lý Sản phẩm</title>
+  </head>
+  <body>
+    <section>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý Danh Sách Laptop</h2>
+        <!-- Nút Thêm mới -->
+        <a href="/admin/products/add" class="btn btn-primary">
+          <i class="fa-solid fa-plus me-1"></i> Thêm sản phẩm mới
+        </a>
+      </div>
+
+      <!-- Bảng danh sách sản phẩm -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th style="width: 5%">ID</th>
+                <th style="width: 15%">Tên sản phẩm</th>
+                <th style="width: 15%">Giá (VNĐ)</th>
+                <th style="width: 10%">Số lượng</th>
+                <th style="width: 15%">Danh mục</th>
+                <th style="width: 25%" class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Vòng lặp hiển thị danh sách sản phẩm từ Controller -->
+              <tr th:each="p : ${products}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.name}">Laptop Asus ROG</td>
+                <td
+                  th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}"
+                >
+                  25,000,000
+                </td>
+                <!-- Sửa từ p.stock thành p.quantity -->
+                <td th:text="${p.quantity}">10</td>
+                <td
+                  th:text="${p.category != null ? p.category.name : 'Chưa phân loại'}"
+                >
+                  Asus
+                </td>
+                <td class="text-center">
+                  <!-- Nút Sửa -->
+                  <a
+                    th:href="@{/admin/products/edit/{id}(id=${p.id})}"
+                    class="btn btn-warning btn-sm me-2"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Sửa
+                  </a>
+                  <!-- Nút Xóa -->
+                  <a
+                    th:href="@{/admin/products/delete/{id}(id=${p.id})}"
+                    class="btn btn-danger btn-sm"
+                    onclick="
+                      return confirm(
+                        'Bạn có chắc chắn muốn xóa sản phẩm này không?',
+                      );
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i> Xóa
+                  </a>
+                </td>
+              </tr>
+              <!-- Trường hợp chưa có dữ liệu -->
+              <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="6" class="text-center text-muted">
+                  Chưa có sản phẩm nào trong cửa hàng.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

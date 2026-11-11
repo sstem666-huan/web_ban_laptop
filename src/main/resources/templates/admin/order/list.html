@@ -1,0 +1,79 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{admin/layout :: html(content=~{::section})}"
+>
+  <head>
+    <title>Quản lý Đơn hàng</title>
+  </head>
+  <body>
+    <section>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản Lý Đơn Hàng Khách Hàng</h2>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Tên khách hàng</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Kiểm tra nếu danh sách đơn hàng trống -->
+              <tr th:if="${orders == null || orders.empty}">
+                <td colspan="7" class="text-center text-muted">
+                  Chưa có đơn hàng nào trong hệ thống.
+                </td>
+              </tr>
+
+              <!-- Hiển thị danh sách đơn hàng (Khớp chính xác với Entity Order của bạn) -->
+              <tr th:each="o : ${orders}">
+                <td th:text="${o.id}">1</td>
+                <td th:text="${o.fullName}">Nguyễn Văn A</td>
+                <td th:text="${o.phone}">0912345678</td>
+                <td th:text="${o.address}">Hà Nội</td>
+                <td
+                  class="text-danger fw-bold"
+                  th:text="${#numbers.formatDecimal(o.totalAmount, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"
+                >
+                  25,000,000 VNĐ
+                </td>
+                <td>
+                  <span class="badge bg-warning text-dark" th:text="${o.status}"
+                    >Chờ xử lý</span
+                  >
+                </td>
+                <td class="text-center">
+                  <!-- Các nút xử lý trạng thái đơn hàng -->
+                  <a
+                    th:href="@{/admin/orders/status/{id}/shipping(id=${o.id})}"
+                    class="btn btn-primary btn-sm mb-1"
+                    >Giao hàng</a
+                  >
+                  <a
+                    th:href="@{/admin/orders/status/{id}/completed(id=${o.id})}"
+                    class="btn btn-success btn-sm mb-1"
+                    >Hoàn thành</a
+                  >
+                  <a
+                    th:href="@{/admin/orders/status/{id}/cancel(id=${o.id})}"
+                    class="btn btn-danger btn-sm mb-1"
+                    >Hủy</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

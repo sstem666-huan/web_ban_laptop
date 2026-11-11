@@ -1,0 +1,158 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:text="${product.name}">Chi tiết sản phẩm</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-light">
+    <!-- Thanh Navbar đơn giản phía trên -->
+    <nav class="navbar navbar-dark bg-dark px-4 shadow-sm">
+      <a class="navbar-brand fw-bold" href="/">LAPTOP STORE</a>
+      <a href="/cart" class="btn btn-warning">
+        <i class="fa-solid fa-cart-shopping me-1"></i> Giỏ hàng
+      </a>
+    </nav>
+
+    <div class="container my-5">
+      <!-- Nút quay lại -->
+      <a href="/" class="btn btn-secondary mb-4">
+        <i class="fa-solid fa-arrow-left me-1"></i> Quay lại trang chủ
+      </a>
+
+      <div class="card shadow-sm p-4 border-0">
+        <div class="row g-4 align-items-center">
+          <!-- CỘT TRÁI: Hình ảnh sản phẩm -->
+          <div class="col-md-5 text-center">
+            <img
+              th:src="@{'/images/' + ${product.image}}"
+              class="img-fluid rounded border p-2 bg-white"
+              alt="Laptop Image"
+              style="max-height: 380px; width: 100%; object-fit: contain"
+              onerror="
+                this.src = 'https://via.placeholder.com/400x300?text=No+Image'
+              "
+            />
+          </div>
+
+          <!-- CỘT PHẢI: Thông tin và Cấu hình -->
+          <div class="col-md-7">
+            <span
+              class="badge bg-primary mb-2"
+              th:text="${product.category != null ? product.category.name : 'Laptop'}"
+              >Hãng</span
+            >
+            <h2 class="fw-bold text-dark" th:text="${product.name}">
+              Tên Laptop
+            </h2>
+
+            <h3
+              class="text-danger fw-bold my-3"
+              th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"
+            >
+              25,000,000 VNĐ
+            </h3>
+            <hr />
+
+            <!-- Bảng thông số kỹ thuật phần cứng -->
+            <h5 class="text-secondary fw-bold mb-3">
+              <i class="fa-solid fa-microchip me-2"></i>Cấu hình chi tiết:
+            </h5>
+            <ul class="list-unstyled bg-light p-3 rounded border">
+              <li class="mb-2">
+                <strong>CPU:</strong>
+                <span
+                  th:text="${product.cpu != null ? product.cpu : 'Đang cập nhật'}"
+                  >Core i7</span
+                >
+              </li>
+              <li class="mb-2">
+                <strong>RAM:</strong>
+                <span
+                  th:text="${product.ram != null ? product.ram : 'Đang cập nhật'}"
+                  >16GB</span
+                >
+              </li>
+              <li class="mb-2">
+                <strong>Ổ cứng (SSD):</strong>
+                <span
+                  th:text="${product.storage != null ? product.storage : 'Đang cập nhật'}"
+                  >512GB</span
+                >
+              </li>
+              <li class="mb-2">
+                <strong>Card đồ họa (GPU):</strong>
+                <span
+                  th:text="${product.gpu != null ? product.gpu : 'Đang cập nhật'}"
+                  >RTX 4060</span
+                >
+              </li>
+              <li class="mb-0">
+                <strong>Màn hình:</strong>
+                <span
+                  th:text="${product.screen != null ? product.screen : 'Đang cập nhật'}"
+                  >15.6 inch 144Hz</span
+                >
+              </li>
+            </ul>
+
+            <p class="mt-3">
+              <strong>Mô tả sản phẩm:</strong> <br /><span
+                class="text-muted"
+                th:text="${product.description}"
+                >Mô tả chi tiết...</span
+              >
+            </p>
+
+            <p class="text-success fw-bold">
+              Tồn kho sẵn có: <span th:text="${product.quantity}">10</span> sản
+              phẩm
+            </p>
+
+            <!-- FORM GỬI DỮ LIỆU THÊM VÀO GIỎ HÀNG (Khớp với CartController phương thức POST /cart/add) -->
+            <form th:action="@{/cart/add}" method="post" class="mt-4">
+              <!-- Input ẩn chứa ID sản phẩm -->
+              <input type="hidden" name="productId" th:value="${product.id}" />
+
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <label for="quantity" class="col-form-label fw-bold"
+                    >Số lượng:</label
+                  >
+                </div>
+                <div class="col-auto">
+                  <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    th:max="${product.quantity}"
+                    class="form-control text-center"
+                    style="width: 80px"
+                    required
+                  />
+                </div>
+                <div class="col">
+                  <button type="submit" class="btn btn-success btn-lg px-4">
+                    <i class="fa-solid fa-cart-shopping me-2"></i> Thêm vào giỏ
+                    hàng
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

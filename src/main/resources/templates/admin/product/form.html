@@ -1,0 +1,186 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{admin/layout :: html(content=~{::section})}"
+>
+  <head>
+    <title>Chi tiết Sản phẩm</title>
+  </head>
+  <body>
+    <section>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+              <h4
+                class="mb-0"
+                th:text="${product.id == null ? 'Thêm mới sản phẩm' : 'Cập nhật thông tin sản phẩm'}"
+              >
+                Form Sản Phẩm
+              </h4>
+            </div>
+            <div class="card-body">
+              <form
+                th:action="@{/admin/products/save}"
+                th:object="${product}"
+                method="post"
+              >
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-3">
+                  <label for="name" class="form-label fw-bold"
+                    >Tên sản phẩm:</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    th:field="*{name}"
+                    class="form-control"
+                    placeholder="Nhập tên laptop..."
+                    required
+                  />
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="price" class="form-label fw-bold"
+                      >Giá bán (VNĐ):</label
+                    >
+                    <input
+                      type="number"
+                      id="price"
+                      th:field="*{price}"
+                      class="form-control"
+                      placeholder="Nhập giá..."
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="quantity" class="form-label fw-bold"
+                      >Số lượng tồn kho:</label
+                    >
+                    <input
+                      type="number"
+                      id="quantity"
+                      th:field="*{quantity}"
+                      class="form-control"
+                      placeholder="Nhập số lượng..."
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="category" class="form-label fw-bold"
+                      >Danh mục hãng:</label
+                    >
+                    <select
+                      id="category"
+                      th:field="*{category.id}"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">-- Chọn hãng laptop --</option>
+                      <option
+                        th:each="cat : ${categories}"
+                        th:value="${cat.id}"
+                        th:text="${cat.name}"
+                      >
+                        Asus
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="image" class="form-label fw-bold"
+                      >Tên file ảnh:</label
+                    >
+                    <input
+                      type="text"
+                      id="image"
+                      th:field="*{image}"
+                      class="form-control"
+                      placeholder="Ví dụ: asus-rog.jpg"
+                    />
+                  </div>
+                </div>
+
+                <!-- Cấu hình phần cứng -->
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">CPU:</label>
+                    <input
+                      type="text"
+                      th:field="*{cpu}"
+                      class="form-control"
+                      placeholder="Core i7..."
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">RAM:</label>
+                    <input
+                      type="text"
+                      th:field="*{ram}"
+                      class="form-control"
+                      placeholder="16GB..."
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Ổ cứng (Storage):</label>
+                    <input
+                      type="text"
+                      th:field="*{storage}"
+                      class="form-control"
+                      placeholder="512GB SSD..."
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Card màn hình (GPU):</label>
+                    <input
+                      type="text"
+                      th:field="*{gpu}"
+                      class="form-control"
+                      placeholder="RTX 4060..."
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Màn hình (Screen):</label>
+                    <input
+                      type="text"
+                      th:field="*{screen}"
+                      class="form-control"
+                      placeholder="15.6 inch 144Hz..."
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="description" class="form-label fw-bold"
+                    >Mô tả chi tiết:</label
+                  >
+                  <textarea
+                    id="description"
+                    th:field="*{description}"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Nhập mô tả sản phẩm..."
+                  ></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <a href="/admin/products" class="btn btn-secondary"
+                    >Quay lại</a
+                  >
+                  <button type="submit" class="btn btn-success">Lưu lại</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

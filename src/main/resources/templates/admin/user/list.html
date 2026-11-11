@@ -1,0 +1,45 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{admin/layout :: html(content=~{::section})}"
+>
+  <head>
+    <title>Quản lý Tài khoản</title>
+  </head>
+  <body>
+    <section>
+      <h2>Quản Lý Tài Khoản Khách Hàng & Admin</h2>
+      <table class="table table-bordered table-hover align-middle mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Quyền (Role)</th>
+            <th class="text-center">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.username}">admin</td>
+            <td th:text="${u.fullName}">Quản trị viên</td>
+            <td th:text="${u.email}">admin@gmail.com</td>
+            <td>
+              <span class="badge bg-secondary" th:text="${u.role}">ADMIN</span>
+            </td>
+            <td class="text-center">
+              <a
+                th:href="@{/admin/users/delete/{id}(id=${u.id})}"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Xóa tài khoản này?');"
+                >Xóa</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
+</html>

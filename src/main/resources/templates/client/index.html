@@ -1,0 +1,390 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security6"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laptop Store - Trang Chủ</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS làm đẹp (chỉ thay đổi giao diện, không đụng tới logic) -->
+    <style>
+      :root {
+        --ink: #0f172a;
+        --ink-soft: #1e293b;
+        --paper: #f4f6fa;
+        --line: #e2e8f0;
+        --brand: #2563eb;
+        --brand-dark: #1d4ed8;
+      }
+
+      body {
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .page-content {
+        flex: 1;
+      }
+
+      /* Navbar */
+      .navbar.bg-dark {
+        background: var(--ink) !important;
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .navbar form .form-control {
+        min-width: 340px;
+        border: 0;
+        border-radius: 0.6rem;
+        padding: 0.55rem 1rem;
+      }
+      .navbar form .btn-outline-light {
+        background: var(--brand);
+        border-color: var(--brand);
+        border-radius: 0.6rem;
+        padding: 0.55rem 1.2rem;
+      }
+      .navbar form .btn-outline-light:hover {
+        background: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+      .navbar .btn-warning {
+        font-weight: 600;
+      }
+
+      /* Danh mục hãng */
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+      }
+      .col-md-3 .card h4 {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+      .col-md-3 .list-group {
+        border-radius: 0.6rem;
+      }
+      .col-md-3 .list-group-item {
+        padding: 0;
+        border-color: var(--line);
+      }
+      .col-md-3 .list-group-item a {
+        display: block;
+        padding: 0.7rem 1rem;
+        color: var(--ink-soft);
+        font-weight: 500;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .col-md-3 .list-group-item a:hover {
+        background: #eff4ff;
+        color: var(--brand);
+      }
+
+      /* Tiêu đề */
+      .col-md-9 > h2 {
+        font-weight: 700;
+        font-size: 1.6rem;
+      }
+
+      /* Thẻ sản phẩm */
+      .col-md-9 .card {
+        overflow: hidden;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .col-md-9 .card:hover {
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14) !important;
+        transform: translateY(-3px);
+      }
+      .col-md-9 .card-img-top {
+        background: #f8fafc;
+        padding: 0.8rem;
+        object-fit: contain !important;
+        height: 200px !important;
+      }
+      .col-md-9 .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .col-md-9 .card-text {
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+      .col-md-9 .btn-primary {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .col-md-9 .btn-primary:hover {
+        background: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--ink);
+        color: #cbd5e1;
+        margin-top: 3rem;
+        padding-top: 3rem;
+      }
+      .site-footer h6 {
+        color: #fff;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      .site-footer a {
+        color: #cbd5e1;
+        text-decoration: none;
+      }
+      .site-footer a:hover {
+        color: #fff;
+      }
+      .site-footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .site-footer li {
+        margin-bottom: 0.55rem;
+        font-size: 0.92rem;
+      }
+      .site-footer li i {
+        width: 1.3rem;
+        color: var(--brand);
+      }
+      .site-footer .social a {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--ink-soft);
+        margin-right: 0.4rem;
+        transition: background 0.15s;
+      }
+      .site-footer .social a:hover {
+        background: var(--brand);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--ink-soft);
+        margin-top: 2rem;
+        padding: 1.1rem 0;
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+      <a class="navbar-brand" href="/">LAPTOP STORE</a>
+
+      <!-- Thanh tìm kiếm -->
+      <form class="d-flex mx-auto" action="/" method="get">
+        <input
+          class="form-control me-2"
+          type="search"
+          name="keyword"
+          placeholder="Tìm kiếm laptop..."
+        />
+        <button class="btn btn-outline-light" type="submit">Tìm</button>
+      </form>
+
+      <!-- Các nút chức năng bên phải -->
+      <div class="navbar-nav ms-auto align-items-center">
+        <!-- Nút Giỏ hàng -->
+        <a href="/cart" class="btn btn-warning me-3">Giỏ hàng</a>
+
+        <!-- CHỈ HIỆN KHI CHƯA ĐĂNG NHẬP -->
+        <div sec:authorize="isAnonymous()">
+          <a href="/login" class="btn btn-outline-light me-2">Đăng nhập</a>
+          <a href="/register" class="btn btn-primary">Đăng ký</a>
+        </div>
+
+        <!-- CHỈ HIỆN KHI ĐÃ ĐĂNG NHẬP -->
+        <div sec:authorize="isAuthenticated()" class="dropdown">
+          <a
+            class="btn btn-outline-light dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            Xin chào, <span sec:authentication="name">User</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/profile">Trang cá nhân</a></li>
+
+            <!-- CHỈ ADMIN MỚI THẤY NÚT NÀY -->
+            <li sec:authorize="hasRole('ADMIN')">
+              <a class="dropdown-item text-danger" href="/admin/categories"
+                >Quản trị Admin</a
+              >
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <form th:action="@{/logout}" method="post" class="px-3">
+                <button type="submit" class="btn btn-danger btn-sm w-100">
+                  Đăng xuất
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Khung nội dung chính -->
+    <div class="container mt-4 page-content">
+      <div class="row">
+        <!-- Cột bên trái: Danh mục hãng -->
+        <div class="col-md-3">
+          <div class="card shadow-sm p-3">
+            <h4 class="mb-3">Danh Mục Hãng</h4>
+            <ul class="list-group">
+              <li class="list-group-item">
+                <a href="/" class="text-decoration-none">Tất cả sản phẩm</a>
+              </li>
+              <li class="list-group-item" th:each="cat : ${categories}">
+                <a
+                  th:href="@{/(categoryId=${cat.id})}"
+                  th:text="${cat.name}"
+                  class="text-decoration-none"
+                  >Hãng</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cột bên phải: Danh sách sản phẩm laptop nổi bật -->
+        <div class="col-md-9">
+          <h2 class="mb-4">Danh Sách Laptop Nổi Bật</h2>
+          <div class="row">
+            <div class="col-md-4 mb-4" th:each="p : ${products}">
+              <div class="card h-100 shadow-sm">
+                <!-- Ảnh sản phẩm -->
+                <img
+                  th:src="@{'/images/' + ${p.image}}"
+                  class="card-img-top"
+                  style="height: 180px; object-fit: cover"
+                  alt="Laptop"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title" th:text="${p.name}">Tên laptop</h5>
+                  <p
+                    class="card-text text-danger fw-bold"
+                    th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"
+                  ></p>
+                  <div class="mt-auto">
+                    <a
+                      th:href="@{/product/{id}(id=${p.id})}"
+                      class="btn btn-primary btn-sm"
+                      >Chi tiết</a
+                    >
+                    <a
+                      th:href="@{'/cart/add/' + ${p.id}}"
+                      class="btn btn-success btn-sm"
+                      >Thêm giỏ hàng</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h6 class="fs-5">LAPTOP STORE</h6>
+            <p class="small">
+              Cửa hàng laptop chính hãng. Tư vấn đúng nhu cầu học tập, văn phòng
+              và gaming.
+            </p>
+            <div class="social">
+              <a href="#" aria-label="Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="YouTube"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+              <a href="#" aria-label="TikTok"
+                ><i class="fa-brands fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h6>Mua hàng</h6>
+            <ul>
+              <li><a href="/">Tất cả sản phẩm</a></li>
+              <li><a href="/cart">Giỏ hàng</a></li>
+              <li><a href="/profile">Tài khoản của tôi</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <h6>Chính sách</h6>
+            <ul>
+              <li><a href="#">Chính sách bảo hành</a></li>
+              <li><a href="#">Chính sách đổi trả</a></li>
+              <li><a href="#">Hướng dẫn thanh toán</a></li>
+              <li><a href="#">Vận chuyển và giao nhận</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Liên hệ</h6>
+            <ul>
+              <li>
+                <i class="fa-solid fa-location-dot"></i>Thanh Xuân, Hà Nội
+              </li>
+              <li><i class="fa-solid fa-phone"></i>0123 456 789</li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>support@laptopstore.vn
+              </li>
+              <li><i class="fa-regular fa-clock"></i>8:00 - 21:00 hằng ngày</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+          &copy; 2026 Laptop Store. Đã đăng ký bản quyền.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (Bắt buộc để chạy được menu Dropdown khi click vào tên user) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

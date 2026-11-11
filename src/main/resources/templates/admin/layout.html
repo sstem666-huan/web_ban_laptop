@@ -1,0 +1,103 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trang Quản Trị - Laptop Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      #sidebar .menu-link {
+        color: rgba(255, 255, 255, 0.7); /* hơi mờ khi bình thường */
+        white-space: nowrap; /* không xuống dòng */
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.375rem;
+        transition: all 0.2s ease;
+      }
+
+      /* Di chuột vào: chữ sáng trắng + nền sáng nhẹ */
+      #sidebar .menu-link:hover {
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Mục đang chọn: màu vàng */
+      #sidebar .menu-link.active {
+        color: #ffc107;
+        font-weight: 600;
+        background-color: rgba(255, 193, 7, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar bên trái -->
+        <nav
+          id="sidebar"
+          class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse text-white min-vh-100 p-3"
+        >
+          <h4 class="text-center py-3 border-bottom">ADMIN PANEL</h4>
+
+          <!-- bỏ px-3 để menu dịch sang trái -->
+          <ul class="nav flex-column px-0">
+            <li class="nav-item mb-2">
+              <a class="nav-link menu-link" th:href="@{/admin/categories}">
+                <i class="fa-solid fa-list me-2"></i> Quản lý Danh mục
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link menu-link" th:href="@{/admin/products}">
+                <i class="fa-solid fa-laptop me-2"></i> Quản lý Sản phẩm
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link menu-link" th:href="@{/admin/orders}">
+                <i class="fa-solid fa-receipt me-2"></i> Quản lý Đơn hàng
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link menu-link" th:href="@{/admin/users}">
+                <i class="fa-solid fa-users me-2"></i> Quản lý Tài khoản
+              </a>
+            </li>
+            <hr class="text-secondary" />
+            <li class="nav-item mb-2">
+              <a class="nav-link text-warning" th:href="@{/}">
+                <i class="fa-solid fa-house me-2"></i> Về Trang chủ
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Nội dung chính bên phải -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+          <div th:replace="${content}"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Tự tô vàng mục đang mở dựa theo URL
+      const path = window.location.pathname;
+      const links = document.querySelectorAll("#sidebar .menu-link");
+      let found = false;
+
+      links.forEach((a) => {
+        if (path.startsWith(new URL(a.href).pathname)) {
+          a.classList.add("active");
+          found = true;
+        }
+      });
+
+      // Không khớp mục nào (vd: /admin) thì mặc định vàng "Quản lý Danh mục"
+      if (!found) links[0].classList.add("active");
+    </script>
+  </body>
+</html>

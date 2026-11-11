@@ -1,0 +1,69 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{admin/layout :: html(content=~{::section})}"
+>
+  <head>
+    <title>Quản lý Danh mục</title>
+  </head>
+  <body>
+    <section>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý Danh Mục Hãng Laptop</h2>
+        <!-- Nút Thêm mới -->
+        <a href="/admin/categories/add" class="btn btn-primary">
+          <i class="fa-solid fa-plus me-1"></i> Thêm danh mục mới
+        </a>
+      </div>
+
+      <!-- Bảng danh sách danh mục -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th style="width: 10%">ID</th>
+                <th style="width: 60%">Tên danh mục</th>
+                <th style="width: 30%" class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Vòng lặp hiển thị danh sách từ Controller gửi sang -->
+              <tr th:each="cat : ${categories}">
+                <td th:text="${cat.id}">1</td>
+                <td th:text="${cat.name}">Asus</td>
+                <td class="text-center">
+                  <!-- Nút Sửa -->
+                  <a
+                    th:href="@{/admin/categories/edit/{id}(id=${cat.id})}"
+                    class="btn btn-warning btn-sm me-2"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Sửa
+                  </a>
+                  <!-- Nút Xóa -->
+                  <a
+                    th:href="@{/admin/categories/delete/{id}(id=${cat.id})}"
+                    class="btn btn-danger btn-sm"
+                    onclick="
+                      return confirm(
+                        'Bạn có chắc chắn muốn xóa danh mục này không?',
+                      );
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i> Xóa
+                  </a>
+                </td>
+              </tr>
+              <!-- Trường hợp chưa có dữ liệu -->
+              <tr th:if="${#lists.isEmpty(categories)}">
+                <td colspan="3" class="text-center text-muted">
+                  Chưa có danh mục nào trong cơ sở dữ liệu.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
