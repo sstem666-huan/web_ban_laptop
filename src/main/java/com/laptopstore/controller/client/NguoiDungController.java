@@ -14,6 +14,7 @@ public class NguoiDungController {
     @Autowired
     private UserService userService;
 
+    // hiển thị trang cá nhân
     @GetMapping("/profile")
     public String profilePage(Model model, Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()) {

@@ -7,12 +7,12 @@ import java.util.List;
 @Table(name = "categories")
 public class Category {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //khóa chính tự tăng
     private Long id;
 
     private String name; // Tên hãng: Dell, Asus, MSI, Lenovo,...
 
-    @OneToMany(mappedBy = "category")
+    @OneToMany(mappedBy = "category") //1-nhiều FK ở product
     private List<Product> products;
 
     // Getters and Setters

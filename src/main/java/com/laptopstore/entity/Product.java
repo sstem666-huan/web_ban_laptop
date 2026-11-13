@@ -27,8 +27,8 @@ public class Product {
     private String description;
 
     // Thêm thuộc tính này vào class Product
-@ManyToOne
-@JoinColumn(name = "category_id")
+@ManyToOne //quan hệ nhiều-một
+@JoinColumn(name = "category_id") //tạo 1 khóa ngoài
 private Category category;
 
 // Thêm Getter và Setter cho category

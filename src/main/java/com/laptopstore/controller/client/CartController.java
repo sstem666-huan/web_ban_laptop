@@ -27,6 +27,7 @@ public class CartController {
             cart = new ArrayList<>();
         }
         
+        // duyệt toàn bộ sản phẩm xong tính tổng tiền
         double totalAmount = cart.stream().mapToDouble(CartItem::getTotalPrice).sum();
         
         model.addAttribute("cart", cart);

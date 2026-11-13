@@ -17,9 +17,10 @@ public class Order {
     private double totalAmount;
     private String status;
     
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date orderDate = new Date();
+    @Temporal(TemporalType.TIMESTAMP) //ánh xạ time tương ứng với time sql
+    private Date orderDate = new Date();//tự gán time hiện tại
 
+    //CascadeType.ALL quản lý tổng tự nan truyền xuống Detail
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderDetail> orderDetails;
 
