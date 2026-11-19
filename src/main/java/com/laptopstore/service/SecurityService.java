@@ -19,7 +19,7 @@ public class SecurityService {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/", "/shop", "/product/**", "/cart/**", "/register", "/login", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/", "/shop", "/product/**", "/cart/**", "/register", "/login", "/forgot-password", "/css/**", "/js/**", "/images/**").permitAll()
                 // CHỈ CHO PHÉP TÀI KHOẢN CÓ QUYỀN ROLE_ADMIN TRUY CẬP VÀO CÁC ĐƯỜNG DẪN ADMIN
                 .requestMatchers("/admin/**").hasRole("ADMIN") 
                 .anyRequest().authenticated()
