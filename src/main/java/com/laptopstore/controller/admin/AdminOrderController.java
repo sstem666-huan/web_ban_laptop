@@ -34,7 +34,7 @@ public class AdminOrderController {
         return "admin/order/detail"; // Trỏ tới templates/admin/order/detail.html
     }
 
-    // Cập nhật trạng thái đơn hàng (Ví dụ: Đang giao, Hoàn thành)
+    // Cập nhật trạng thái đơn hàng
     @GetMapping("/status/{id}/{status}")
     public String updateStatus(@PathVariable("id") Long id, @PathVariable("status") String status) {
         Order order = orderRepository.findById(id).orElse(null);

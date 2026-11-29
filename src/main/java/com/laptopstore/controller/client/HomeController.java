@@ -27,13 +27,18 @@ public class HomeController {
                            @RequestParam(name = "categoryId", required = false) Long categoryId) {
         List<Product> products;
 
+        // tìm kiếm theo từ khóa
         if (keyword != null && !keyword.isEmpty()) {
             products = productService.searchProducts(keyword);
             model.addAttribute("keyword", keyword);
-        } else if (categoryId != null) {
+        }
+        // tìm kiếm theo danh mục
+        else if (categoryId != null) {
             products = productService.getProductsByCategoryId(categoryId); // Bạn định nghĩa hàm này ở ProductService
             model.addAttribute("selectedCategoryId", categoryId);
-        } else {
+        } 
+        // lấy tất cả sản phẩm
+        else {
             products = productService.getAllProducts();
         }
 
@@ -44,6 +49,7 @@ public class HomeController {
         return "client/index";
     }
 
+    // chi tiết sản phẩm
     @GetMapping("/product/{id}")
     public String productDetail(@PathVariable("id") Long id, Model model) {
         Product product = productService.getProductById(id);
